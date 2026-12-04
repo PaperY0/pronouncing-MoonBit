@@ -205,13 +205,14 @@ node --test tools/test_demo.mjs   # demo 导出冒烟测试
 - 算法来自 `aparrish/pronouncingpy`（**BSD-3-Clause**, (c) 2015 Allison Parrish，全文见 [LICENSE](LICENSE)）。
 - 本项目以 MIT 发布，LICENSE 保留上游版权声明。
 
-## 当前状态（2026-11-26）
+## 当前状态（2026-12-04）
 
 ✅ pronouncing 等价层 + ARPABET/IPA 增值层完整实现 · ✅ 上游官方 doctest 转写通过 ·
 ✅ 三后端各 48/48 测试通过 · ✅ `moon check` 0 error / 0 warning ·
 ✅ CLI 8 子命令 + `--json` / `--batch` JSON Lines · ✅ 词典数据由 Node 脚本生成（可复现）·
 ✅ CI：三后端测试 + fmt/check/接口校验 + CLI/demo/差分回归 ·
 ✅ **差分对拍**：5975 查询逐字段一致，未预期不一致 0 ·
+✅ **0.1.4 验收回归修复**：search 词边界分组并由引擎回溯，交替分支不再漏长分支 ·
 ✅ **覆盖率报告**：[`COVERAGE.md`](COVERAGE.md)——88 行未覆盖（2 行防御分支 + CLI/web 走独立进程集成测试），`arpabet.mbt` 0 未覆盖（39 音素全验证）·
 ✅ **变更历史**：[`CHANGELOG.md`](CHANGELOG.md)——0.1.0 至 0.1.4 逐条记录 ·
 ✅ `demo/` 浏览器词典页：js 后端 ES module，查询不离开页面，推送 main 自动部署 Pages。

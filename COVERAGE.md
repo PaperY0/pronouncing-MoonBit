@@ -1,6 +1,6 @@
 # Coverage Report
 
-Generated: 2026-11-26
+Generated: 2026-12-04
 Toolchain: `.moonbit-version` (moonc v0.10.22+124d61d05)
 Command: `moon coverage analyze`
 Target: wasm (default)
