@@ -36,7 +36,7 @@ The 62 lines in `cmd/main/main.mbt` and 24 in `demo/web/pronouncing_web.mbt` are
 CLI and the browser export. They run in **separate processes** (`moon run` / node)
 against the compiled artifacts, so their execution is not merged into this wasm
 line-coverage snapshot. They are exercised by the differential harness
-(`tools/diff_test.mjs`, 5967 queries), the CLI integration tests
+(`tools/diff_test.mjs`, 5975 queries), the CLI integration tests
 (`node --test tools/test_cli.mjs`, 16 cases covering all eight subcommands,
 `--help` / `--batch` and error exit codes) and the demo smoke test
 (`node --test tools/test_demo.mjs`); the uncovered-line count here does not mean

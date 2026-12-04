@@ -3,7 +3,7 @@
 [![MoonBit](https://img.shields.io/badge/MoonBit-0.1.3-6c4ce0)](https://mooncakes.io/docs/PaperY0/pronouncing)
 [![Backend](https://img.shields.io/badge/Backend-wasm_%7C_wasm--gc_%7C_js-2ea44f)](https://github.com/PaperY0/pronouncing-MoonBit/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
-[![Differential](https://img.shields.io/badge/Differential-5%2C967_queries_%C2%B7_0_deviations-brightgreen)](DIFF-REPORT.md)
+[![Differential](https://img.shields.io/badge/Differential-5%2C975_queries_%C2%B7_0_deviations-brightgreen)](DIFF-REPORT.md)
 [![CI](https://github.com/PaperY0/pronouncing-MoonBit/actions/workflows/ci.yml/badge.svg)](https://github.com/PaperY0/pronouncing-MoonBit/actions/workflows/ci.yml)
 
 [中文](#papery0pronouncing) | [English](#papery0pronouncing-en)
@@ -141,9 +141,12 @@ p ɝ m ɪ t
 3. **MoonBit 字符串排序是 shortlex。** 核心库 `Compare for String` 先比长度再比内容，与
    Python `sorted()` 的纯字典序不同。本库用 `String::lexical_compare` 包装（`LexWord`）保证
    `rhymes` / `search` 输出纯字典序，与上游一致。
-4. **正则 `\b` 手动校验。** MoonBit core Regex 无通用 `\b` 断言，`search` 用引擎找匹配后
-   手动校验匹配两侧的词边界（`[A-Za-z0-9_]` 与非词字符之交），语义等价于上游 `\b...\b`。
+4. **词边界由引擎断言，且分组。** `search` 编译 `\b(?:pattern)\b`，让 core Regex 的 `\b`
+   断言参与回溯：交替/量词命中不满足边界的短分支时，能回退到同一起点满足边界的合法长分支
+   （旧实现「先取匹配再事后校验边界」会漏掉这类词，0.1.4 修复）。
    `search` / `search_stresses` 与上游一样**按条目返回**（同一词多个发音命中会重复出现），保留字典序。
+5. **边界分组。** 上游直接拼 `\b` + pattern + `\b`，顶层交替时只有首/末分支带边界；本库用
+   `(?:...)` 给每个分支完整边界，差分对拍两侧同步施加该分组（见 DIFF-REPORT 比较口径）。
 
 ## 测试策略
 
@@ -163,8 +166,8 @@ moon test --target wasm-gc  # 48/48
 moon test --target js       # 48/48
 ```
 
-**差分对拍**：[`DIFF-REPORT.md`](DIFF-REPORT.md)——对上游 `pronouncing` 跑 **5967 个查询**
-（1184 词 × 5 种查询 + 47 条正则），**逐字段完全一致，未预期不一致 0**。
+**差分对拍**：[`DIFF-REPORT.md`](DIFF-REPORT.md)——对上游 `pronouncing` 跑 **5975 个查询**
+（1184 词 × 5 种查询 + 55 条正则），**逐字段完全一致，未预期不一致 0**。
 本地用 `node tools/diff_test.mjs`（对忠实 JS 移植），CI 用 `python tools/diff_test.py`
 （对真正的 Python `pronouncing` 包）。两处刻意差异同样施加于参考侧，以隔离验证算法本身。
 
@@ -208,7 +211,7 @@ node --test tools/test_demo.mjs   # demo 导出冒烟测试
 ✅ 三后端各 48/48 测试通过 · ✅ `moon check` 0 error / 0 warning ·
 ✅ CLI 8 子命令 + `--json` / `--batch` JSON Lines · ✅ 词典数据由 Node 脚本生成（可复现）·
 ✅ CI：三后端测试 + fmt/check/接口校验 + CLI/demo/差分回归 ·
-✅ **差分对拍**：5967 查询逐字段一致，未预期不一致 0 ·
+✅ **差分对拍**：5975 查询逐字段一致，未预期不一致 0 ·
 ✅ **覆盖率报告**：[`COVERAGE.md`](COVERAGE.md)——88 行未覆盖（2 行防御分支 + CLI/web 走独立进程集成测试），`arpabet.mbt` 0 未覆盖（39 音素全验证）·
 ✅ **变更历史**：[`CHANGELOG.md`](CHANGELOG.md)——0.1.0 至 0.1.3 逐条记录 ·
 ✅ `demo/` 浏览器词典页：js 后端 ES module，查询不离开页面，推送 main 自动部署 Pages。
@@ -265,7 +268,9 @@ Two deliberate differences from upstream (both documented in DIFF-REPORT): phone
 normalized to single spaces (semantically equivalent, matches upstream doctests), and `rhymes`
 excludes the word itself case-insensitively (fixes an upstream footgun). String sorting uses
 `String::lexical_compare` because MoonBit's `Compare for String` is shortlex, not lexicographic.
+Search boundaries are grouped and engine-asserted (`\b(?:pattern)\b`), so alternation backtracks
+past boundary-failing short branches; the same grouping is applied to both differential sides.
 
 Dictionary data: CMUdict 0.7b (BSD-like, (c) Carnegie Mellon University). Algorithms:
 `aparrish/pronouncingpy` (BSD-3-Clause, (c) 2015 Allison Parrish; full text in LICENSE). This project: MIT. 48 tests pass on each of the three backends;
-a 5967-query differential against upstream shows zero unexpected mismatches.
+a 5975-query differential against upstream shows zero unexpected mismatches.

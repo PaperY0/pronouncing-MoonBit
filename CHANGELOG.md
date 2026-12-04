@@ -3,6 +3,18 @@
 本项目的所有显著变更记录于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.1.4] - 2026-12-04
+
+### Fixed
+- **验收回归**：`search` 的词边界改由引擎断言并分组（`\b(?:pattern)\b`）。旧实现「引擎取匹配 +
+  事后校验边界」在交替短分支边界不满足时跳过整个位置，漏掉同一起点的合法长分支
+  （如 `IH|IH1` 漏掉含 IH1 的词）；现在边界参与引擎回溯，交替/量词可回退到满足边界的分支。
+  新增 2 组回归测试；移除不再需要的手动词边界 helper 及其白盒测试。
+
+### Changed
+- 差分对拍两侧同步施加边界分组（刻意差异⑤），语料新增 8 条交替/边界/量词模式：
+  **5975 查询逐字段零偏差**（原 5967）。README / COVERAGE / DIFF-REPORT 计数与口径同步更新。
+
 ## [0.1.3] - 2026-11-26
 
 ### Changed
@@ -51,6 +63,7 @@
 - 差分对拍工具链：对真 Python `pronouncing` 包（CI）与忠实 JS 移植（本地）双重基准。
 - 40 个测试在 wasm / wasm-gc / js 三后端全过；CI（构建矩阵 + 接口一致性 + 集成对拍）与 Pages 部署。
 
+[0.1.4]: https://github.com/PaperY0/pronouncing-MoonBit/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/PaperY0/pronouncing-MoonBit/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/PaperY0/pronouncing-MoonBit/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/PaperY0/pronouncing-MoonBit/releases/tag/v0.1.1
