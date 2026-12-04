@@ -16,26 +16,6 @@ test "phone_tokens/splits and filters empty" {
 }
 
 ///|
-test "is_word_char" {
-  assert_true(is_word_char('A'))
-  assert_true(is_word_char('z'))
-  assert_true(is_word_char('0'))
-  assert_true(is_word_char('_'))
-  assert_true(is_word_char(' ') == false)
-  assert_true(is_word_char('-') == false)
-}
-
-///|
-test "is_word_boundary/transitions" {
-  let chars = "P ER1".to_array()
-  assert_true(is_word_boundary(chars, 0)) // 串首 → P
-  assert_true(is_word_boundary(chars, 1)) // P → 空格
-  assert_true(is_word_boundary(chars, 2)) // 空格 → E
-  assert_true(is_word_boundary(chars, 3) == false) // E → R（词内部）
-  assert_true(is_word_boundary(chars, 5)) // 串尾
-}
-
-///|
 test "join_str" {
   assert_eq(join_str(["a", "b", "c"], " "), "a b c")
   assert_eq(join_str([], " "), "")

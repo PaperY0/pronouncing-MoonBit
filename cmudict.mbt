@@ -249,44 +249,23 @@ pub fn rhymes(word : String) -> Array[String] {
 }
 
 ///|
-/// 是否词边界（复刻正则 `\b`：一侧是词字符 [A-Za-z0-9_]，另一侧不是）。
-fn is_word_boundary(chars : Array[Char], pos : Int32) -> Bool {
-  let before_word = pos > 0 && is_word_char(chars[pos - 1])
-  let after_word = pos < chars.length() && is_word_char(chars[pos])
-  before_word != after_word
-}
-
-///|
-fn is_word_char(c : Char) -> Bool {
-  c.is_ascii_uppercase() ||
-  c.is_ascii_lowercase() ||
-  c.is_ascii_digit() ||
-  c == '_'
-}
-
-///|
 /// 搜索发音匹配正则的词（保字典序，含重复——同一词多个发音命中会多次出现）。
 ///
-/// 对应 pronouncing.search：`re.compile(r"\b" + pattern + r"\b").search(phones)`。
-/// 这里用 core Regex 找匹配，再手动校验匹配两侧的词边界（等价于 `\b...\b`，
-/// 与引擎的断言语法解耦）。pattern 非法时 raise InvalidRegex。
+/// 对应 pronouncing.search，但修正其两个 footgun：
+/// 1) 边界分组：上游直接拼 `\b` + pattern + `\b`，顶层交替时只有首/末分支带边界；
+///    本库用 `\b(?:pattern)\b`，每个分支都带完整词边界（刻意差异⑤）。
+/// 2) 边界交给引擎断言：旧实现「先取匹配再事后校验边界」在引擎命中短分支
+///    （如 `IH|IH1` 的 IH）且边界不满足时会跳过该位置，漏掉同一起点的合法长分支；
+///    现在边界参与引擎回溯，交替/量词可回退到满足边界的分支。
+/// pattern 非法时 raise InvalidRegex。
 pub fn search(pattern : String) -> Array[String] raise PronouncingError {
-  let re = @string.Regex(pattern) catch { _ => raise InvalidRegex(pattern) }
+  let re = @string.Regex("\\b(?:" + pattern + ")\\b") catch {
+    _ => raise InvalidRegex(pattern)
+  }
   let d = data.force()
   let out : Array[String] = []
   for entry in d.pronunciations {
-    let phones = entry.1
-    let chars = phones.to_array()
-    let mut found = false
-    for m in re.find(phones) {
-      let s = m.before().length()
-      let e = s + m.content().length()
-      if is_word_boundary(chars, s) && is_word_boundary(chars, e) {
-        found = true
-        break
-      }
-    }
-    if found {
+    if re.execute(entry.1) is Some(_) {
       out.push(entry.0)
     }
   }

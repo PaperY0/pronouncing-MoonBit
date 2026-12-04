@@ -174,3 +174,34 @@ test "ipa_for_word/unknown word and composition law" {
     assert_eq(@pronouncing.ipa_for_word(w), expected)
   }
 }
+
+///|
+test "search/alternation long branch survives short-branch boundary failure" {
+  // 验收回归：引擎先命中短分支 IH（在 IH1 内部，尾边界不满足）时，
+  // 必须回退到同一起点的长分支 IH1，而不是漏掉整个词。
+  let w = @pronouncing.search("IH|IH1") catch { _ => [] }
+  assert_true(w.iter().any(x => x == "permit"))
+  assert_true(w.iter().any(x => x == "sing"))
+  // 只有 IH0 的词不应被 IH|IH1 命中（分组边界对每个分支生效；behind = B IH0 HH AY1 N D）
+  assert_true(w.iter().any(x => x == "behind") == false)
+  let w2 = @pronouncing.search("IH1|IH") catch { _ => [] }
+  assert_true(w2.iter().any(x => x == "permit"))
+  let w3 = @pronouncing.search("M IH|M IH1") catch { _ => [] }
+  assert_true(w3.iter().any(x => x == "permit"))
+}
+
+///|
+test "search/grouped boundaries reject mid-token matches in every branch" {
+  let w = @pronouncing.search("H1|IH1") catch { _ => [] }
+  assert_true(w.iter().any(x => x == "permit"))
+  let h1 = @pronouncing.search("H1") catch { _ => [] }
+  assert_true(h1.iter().any(x => x == "permit") == false)
+  // 量词回溯：IH1? 在 IH1 上取满，在 IH0 上回退到 IH 后尾边界失败 → 不命中
+  let q = @pronouncing.search("IH1?") catch { _ => [] }
+  assert_true(q.iter().any(x => x == "permit"))
+  assert_true(q.iter().any(x => x == "behind") == false)
+  // 多 token 交替：两个分支各自带完整边界
+  let m = @pronouncing.search("ER1 P AH0|ER0 M IH1") catch { _ => [] }
+  assert_true(m.iter().any(x => x == "interpolate"))
+  assert_true(m.iter().any(x => x == "permit"))
+}
