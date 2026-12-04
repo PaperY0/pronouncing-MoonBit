@@ -123,8 +123,7 @@ def run_reference(pr, qs):
             # 刻意差异⑤：分组边界施加于参考侧，与本库 \b(?:pattern)\b 同口径。
             rx = re.compile(r"\b(?:" + arg + r")\b")
             r = {"op": op, "pattern": arg,
-                 "words": [w for w, ps in pr.pronunciations.items()
-                           for p in ps if rx.search(p)]}
+                 "words": [w for w, p in pr.pronunciations if rx.search(p)]}
         elif op == "stresses":
             r = {"op": op, "pattern": arg, "words": pr.search_stresses(arg)}
         elif op == "info":
