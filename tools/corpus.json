@@ -134,7 +134,9 @@
     "ER1 P AH0", "K AE1 T", "D AO1 G", "HH AW1 S", "M AW1 S", "W ER1 D",
     "B ER1 D", "P ER0 M IH1 T", "ZH", "TH", "S T", "AA1", "M AH1 N", "IY1",
     "NG", "L IH1 T ER0", "K AH0 M", "P Y UW1", "T AH0", "ER1", "AE1",
-    "HH EH1 L OW1", "W ER1 L D", "M UW1 N", "B IH1 T"
+    "HH EH1 L OW1", "W ER1 L D", "M UW1 N", "B IH1 T",
+    "IH|IH1", "IH1|IH", "M IH|M IH1", "H1|IH1", "IH1?",
+    "ER1 P AH0|ER0 M IH1", "T|T S", "ER0|ER1"
   ],
   "stress_patterns": [
     "020120", "^01$", "^12$", "^10$", "^010$", "^100$", "^0100$", "^102$",

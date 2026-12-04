@@ -90,7 +90,8 @@ function rhymes(word) {
 }
 
 function search(pattern) {
-  const re = new RegExp('\\b' + pattern + '\\b');
+  // 刻意差异⑤：分组边界 \b(?:pattern)\b，修正上游顶层交替只给首/末分支加边界的 footgun。
+  const re = new RegExp('\\b(?:' + pattern + ')\\b');
   return pronunciations.filter(([, p]) => re.test(p)).map(([w]) => w);
 }
 

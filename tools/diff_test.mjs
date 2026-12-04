@@ -153,6 +153,7 @@ if (!NO_REPORT) {
   L.push('| --- | --- |');
   L.push('| phones / rhymes / syllables / stresses / words / rhyming_parts | 精确相等（含顺序与重复） |');
   L.push('| phones / rhyming_parts | 两侧均 trim + 折叠空格后比较（差异①） |');
+  L.push('| search 词边界 | 两侧均用分组边界 `\\b(?:pattern)\\b`（差异⑤），修正上游顶层交替只给首/末分支加边界的 footgun |');
   L.push('| info 的 ipa 字段 | 不参与对拍（上游无 IPA，属增值功能，由 arpabet_test.mbt 单测覆盖） |\n');
   L.push('search / search_stresses 按条目返回（同一词多个发音命中会重复出现），两侧都保留重复与字典序，精确相等。\n');
   L.push('## 四、结果\n');

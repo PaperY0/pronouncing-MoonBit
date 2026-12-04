@@ -12,8 +12,8 @@ CI 安装真正的 pronouncing + cmudict 包做权威对拍。两者算法同源
 
 - 词数：1184（精选语料 1082 + 每 997 条目系统抽样，去重）
 - 每词跑 phones / rhymes / syllables / stress / info 五种查询
-- search 正则 25 条、search_stresses 正则 22 条
-- 查询总数：5967
+- search 正则 33 条、search_stresses 正则 22 条
+- 查询总数：5975
 
 ## 三、比较口径
 
@@ -21,14 +21,15 @@ CI 安装真正的 pronouncing + cmudict 包做权威对拍。两者算法同源
 | --- | --- |
 | phones / rhymes / syllables / stresses / words / rhyming_parts | 精确相等（含顺序与重复） |
 | phones / rhyming_parts | 两侧均 trim + 折叠空格后比较（差异①） |
+| search 词边界 | 两侧均用分组边界 `\b(?:pattern)\b`（差异⑤），修正上游顶层交替只给首/末分支加边界的 footgun |
 | info 的 ipa 字段 | 不参与对拍（上游无 IPA，属增值功能，由 arpabet_test.mbt 单测覆盖） |
 
 search / search_stresses 按条目返回（同一词多个发音命中会重复出现），两侧都保留重复与字典序，精确相等。
 
 ## 四、结果
 
-- 查询总数：5967
-- 完全一致：5967
+- 查询总数：5975
+- 完全一致：5975
 - 字段级偏差：0
 - 存在偏差的查询：0
 
