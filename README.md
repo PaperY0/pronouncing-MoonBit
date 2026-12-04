@@ -1,6 +1,6 @@
 # PaperY0/pronouncing
 
-[![MoonBit](https://img.shields.io/badge/MoonBit-0.1.4-6c4ce0)](https://mooncakes.io/docs/PaperY0/pronouncing)
+[![MoonBit](https://img.shields.io/badge/MoonBit-0.1.5-6c4ce0)](https://mooncakes.io/docs/PaperY0/pronouncing)
 [![Backend](https://img.shields.io/badge/Backend-wasm_%7C_wasm--gc_%7C_js-2ea44f)](https://github.com/PaperY0/pronouncing-MoonBit/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 [![Differential](https://img.shields.io/badge/Differential-5%2C975_queries_%C2%B7_0_deviations-brightgreen)](DIFF-REPORT.md)
@@ -214,7 +214,7 @@ node --test tools/test_demo.mjs   # demo 导出冒烟测试
 ✅ **差分对拍**：5975 查询逐字段一致，未预期不一致 0 ·
 ✅ **0.1.4 验收回归修复**：search 词边界分组并由引擎回溯，交替分支不再漏长分支 ·
 ✅ **覆盖率报告**：[`COVERAGE.md`](COVERAGE.md)——88 行未覆盖（2 行防御分支 + CLI/web 走独立进程集成测试），`arpabet.mbt` 0 未覆盖（39 音素全验证）·
-✅ **变更历史**：[`CHANGELOG.md`](CHANGELOG.md)——0.1.0 至 0.1.4 逐条记录 ·
+✅ **变更历史**：[`CHANGELOG.md`](CHANGELOG.md)——0.1.0 至 0.1.5 逐条记录 ·
 ✅ `demo/` 浏览器词典页：js 后端 ES module，查询不离开页面，推送 main 自动部署 Pages。
 
 ---

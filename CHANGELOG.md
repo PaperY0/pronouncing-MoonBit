@@ -3,6 +3,15 @@
 本项目的所有显著变更记录于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.1.5] - 2026-12-04
+
+### Fixed
+- 同步 0.1.4 发布后合入的对拍工具修复（上游 `pronunciations` 为条目列表）到 mooncakes 包内
+  `tools/diff_test.py`；0.1.4 的 zip 中该文件仍带 `.items()` 误用。
+
+### Changed
+- README 当前状态日期与覆盖率报告日期刷新至 2026-12-04，状态栏记录 0.1.4 验收回归修复。
+
 ## [0.1.4] - 2026-12-04
 
 ### Fixed
@@ -63,6 +72,7 @@
 - 差分对拍工具链：对真 Python `pronouncing` 包（CI）与忠实 JS 移植（本地）双重基准。
 - 40 个测试在 wasm / wasm-gc / js 三后端全过；CI（构建矩阵 + 接口一致性 + 集成对拍）与 Pages 部署。
 
+[0.1.5]: https://github.com/PaperY0/pronouncing-MoonBit/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/PaperY0/pronouncing-MoonBit/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/PaperY0/pronouncing-MoonBit/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/PaperY0/pronouncing-MoonBit/compare/v0.1.1...v0.1.2
